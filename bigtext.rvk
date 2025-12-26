@@ -1,0 +1,98 @@
+#! /usr/bin/env rivok
+
+// --- strings ---
+v str s1 = "hello\nworld";
+v str s2 = """Line1
+Line2
+Line3
+""";
+println("s1=" + s1);
+println("s2=" + s2);
+
+// --- functions + return + ternary ---
+fn add(a: int, b: int): int { return a + b; }
+
+fn abs(n: int): int {
+  return (n < 0) ? -n : n;
+}
+
+println("add=" + add(2, 3));
+println("abs=" + abs(-9));
+
+// --- list/map + index (parser test; runtime depends on your evaluator) ---
+v list[int] nums = [1, 2, 3, 4];
+v map data = {"name": "Eduardo", "age": 28};
+
+println(nums[0]);
+println(data["name"]);
+
+nums[1] = 99;
+data["age"] = 29;
+
+println(nums[1]);
+println(data["age"]);
+
+// --- struct + member + call ---
+struct Person {
+  name: str;
+  age: int;
+
+  fn greet(prefix: str): str {
+    return prefix + " " + name;
+  }
+}
+
+v Person p = Person{ name: "Eduardo", age: 28 };
+println(p.name);
+println(p.greet("Hi"));
+p.age = p.age + 1;
+println(p.age);
+
+// --- relational / equality ---
+v int x = 3;
+println(x == 3);
+println(x === 3);
+println(x != 4);
+println(x !== 4);
+println(x < 10);
+println(x <= 3);
+println(x > 1);
+println(x >= 3);
+
+// --- if/else ---
+if (x === 3) { println("if ok"); } else { eprintln("if no"); }
+
+// --- while + break/continue ---
+v int i = 0;
+while (i < 10) {
+  i = i + 1;
+  if (i == 2) { continue; }
+  println("i=" + i);
+  if (i == 5) { break; }
+}
+
+// --- do/while (NOTE: stmt needs SEMI after doWhile) ---
+v int j = 0;
+do {
+  j = j + 1;
+  println("j=" + j);
+} while (j < 3);
+
+// --- for ---
+for (v int k = 0; k < 6; k = k + 1) {
+  if (k == 1) { continue; }
+  println("k=" + k);
+  if (k == 4) { break; }
+}
+
+// --- case/when/else ---
+v int grade = 2;
+case (grade) {
+  when 0 { println("zero"); }
+  when 1, 2 { println("one or two"); }
+  else { println("other"); }
+}
+
+// --- expr stmt ---
+add(10, 20);
+println("DONE");

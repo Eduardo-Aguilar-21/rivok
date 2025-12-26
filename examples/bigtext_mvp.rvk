@@ -1,0 +1,246 @@
+#! /usr/bin/env rivok
+
+// =====================================================
+// Rivok MVP Tutorial / Guía MVP
+// (ES + EN comments)
+// Run / Ejecutar:
+//   rivok run bigtext_mvp.rvk
+// =====================================================
+
+
+// =====================================================
+// 0) Hello / Primer print
+// =====================================================
+
+println("=== Rivok MVP Tutorial ===");
+eprintln("stderr demo: this goes to stderr");
+
+
+// =====================================================
+// 1) Variables: mutable (v) y immutable (v -lt)
+//    Variables: mutable (v) and immutable (v -lt)
+// =====================================================
+
+v int a = 10;
+println("a=" + a);
+
+a = a + 5;
+println("a(after)=" + a);
+
+// immutable (cannot reassign / no se puede reasignar)
+v -lt int imm = 123;
+println("imm=" + imm);
+// imm = 7; // (uncomment to see error / descomenta para ver error)
+
+
+// =====================================================
+// 2) Strings: escapes + multi-line strings
+//    Strings: escapes + multi-line
+// =====================================================
+
+v str s1 = "hello\nworld";
+v str s2 = """Line1
+Line2
+Line3
+""";
+
+println("s1=" + s1);
+println("s2=" + s2);
+
+
+// =====================================================
+// 3) Types + nullable (?)
+//    Tipos + nullable (?)
+// =====================================================
+
+v int? maybeAge = null;
+println("maybeAge=" + maybeAge);
+
+// v int mustFail = null;  // uncomment: should fail (null not allowed)
+
+
+// =====================================================
+// 4) Functions (fn), return, parameters, arity errors
+//    Funciones, return, parámetros, errores de aridad
+// =====================================================
+
+fn add(x: int, y: int): int {
+  return x + y;
+}
+
+fn abs(n: int): int {
+  // ternary operator: condition ? then : else
+  return (n < 0) ? -n : n;
+}
+
+println("add(2,3)=" + add(2, 3));
+println("abs(-9)=" + abs(-9));
+
+// add(1);        // uncomment: should show "arity mismatch"
+// add(1,2,3);    // uncomment: should show "arity mismatch"
+
+
+// =====================================================
+// 5) Operators: + - comparisons, equality, logic
+//    Operadores: + - comparaciones, igualdad, lógica
+// =====================================================
+
+v int x = 3;
+
+println("x==3 -> " + (x == 3));
+println("x===3 -> " + (x === 3));
+println("x!=4 -> " + (x != 4));
+println("x!==4 -> " + (x !== 4));
+
+println("x<10 -> " + (x < 10));
+println("x<=3 -> " + (x <= 3));
+println("x>1 -> " + (x > 1));
+println("x>=3 -> " + (x >= 3));
+
+println("logic: " + ((true && false) || true));
+println("not: " + (!false));
+
+
+// =====================================================
+// 6) if/else (only bool accepted / solo bool)
+// =====================================================
+
+if (x === 3) {
+  println("if ok");
+} else {
+  eprintln("if no");
+}
+
+
+// =====================================================
+// 7) Lists: literals, indexing, assignment
+//    Listas: literales, index, asignación
+// =====================================================
+
+v list[int] nums = [1, 2, 3, 4];
+println("nums=" + nums);
+
+println("nums[0]=" + nums[0]);
+nums[1] = 99;
+println("nums(after)=" + nums);
+
+
+// =====================================================
+// 8) Maps: literals, indexing, assignment, member access
+//    Mapas: literales, index, asignación, acceso por miembro
+// =====================================================
+
+v map data = {"name": "Eduardo", "age": 28};
+println("data=" + data);
+
+println("data[\"name\"]=" + data["name"]);
+data["age"] = 29;
+
+println("data(after)=" + data);
+
+// Map member access (your evaluator supports map.member as key lookup)
+println("data.name=" + data.name);
+println("data.age=" + data.age);
+
+
+// =====================================================
+// 9) Structs: fields + methods + implicit this
+//    Structs: campos + métodos + this implícito
+// =====================================================
+
+struct Person {
+  name: str;
+  age: int;
+
+  fn greet(prefix: str): str {
+    // "name" is resolved from 'this' fields if not found in env
+    return prefix + " " + name;
+  }
+}
+
+v Person p = Person{ name: "Eduardo", age: 28 };
+
+println("p=" + p);
+println("p.name=" + p.name);
+println("p.greet(\"Hi\")=" + p.greet("Hi"));
+
+p.age = p.age + 1;
+println("p.age(after)=" + p.age);
+
+
+// =====================================================
+// 10) while + break/continue
+// =====================================================
+
+v int i = 0;
+while (i < 10) {
+  i = i + 1;
+
+  if (i == 2) { continue; }  // skip 2
+  println("i=" + i);
+
+  if (i == 5) { break; }     // stop at 5
+}
+
+
+// =====================================================
+// 11) do/while  (NOTE: needs ';' after while(...) in grammar)
+//     do/while  (NOTA: requiere ';' al final)
+// =====================================================
+
+v int j = 0;
+do {
+  j = j + 1;
+  println("j=" + j);
+} while (j < 3);
+
+
+// =====================================================
+// 12) for loop: init ; condition ; step
+// =====================================================
+
+for (v int k = 0; k < 6; k = k + 1) {
+  if (k == 1) { continue; }
+  println("k=" + k);
+  if (k == 4) { break; }
+}
+
+
+// =====================================================
+// 13) case / when / else
+// =====================================================
+
+v int grade = 2;
+case (grade) {
+  when 0 { println("zero"); }
+  when 1, 2 { println("one or two"); }
+  else { println("other"); }
+}
+
+
+// =====================================================
+// 14) Builtins: tryParseInt / parseInt / input
+// =====================================================
+
+v str n1 = "123";
+v str n2 = "12x";
+
+println("tryParseInt('123')=" + tryParseInt(n1));
+println("tryParseInt('12x')=" + tryParseInt(n2)); // null
+
+println("parseInt('123')=" + parseInt(n1));
+// println(parseInt(n2)); // uncomment to see runtime error
+
+// input() (interactive)
+// println("Type something:");
+// v str line = input();
+// println("You typed: " + line);
+
+
+// =====================================================
+// 15) Expression statement (call without using return)
+// =====================================================
+
+add(10, 20);
+
+println("=== DONE bigtext_mvp ===");

@@ -1,0 +1,9 @@
+v str name = "Eduardo";
+println("Hola " + name);
+
+v int x = 3;
+if (x === 3) {
+  println("strict ok");
+} else {
+  eprintln("no");
+}

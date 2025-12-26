@@ -1,0 +1,70 @@
+#! /usr/bin/env rivok
+
+// =============================
+// 1) Scopes reales
+// =============================
+v int x = 1;
+println("x(global)=" + x);
+
+{
+  v int x = 2;
+  println("x(inner)=" + x);
+
+  {
+    v int x = 3;
+    println("x(inner2)=" + x);
+  }
+
+  println("x(inner again)=" + x);
+}
+
+println("x(global again)=" + x);
+
+// =============================
+// 2) Nullable types
+// =============================
+v int? maybeAge = null;
+println("maybeAge=" + maybeAge);
+
+// si quieres probar el error (debería fallar):
+// v int mustFail = null;
+
+// =============================
+// 3) Inmutabilidad -lt
+// =============================
+v -lt int imm = 10;
+println("imm=" + imm);
+
+// si quieres probar el error (debería fallar):
+// imm = 11;
+
+// =============================
+// 4) Builtins parse / tryParse
+// =============================
+v str n1 = "123";
+v str n2 = "12x";
+
+println("parseInt('123')=" + parseInt(n1));
+println("tryParseInt('12x')=" + tryParseInt(n2)); // debería imprimir null
+
+// si quieres probar error (debería fallar):
+// println(parseInt(n2));
+
+// =============================
+// 5) input()
+// =============================
+// Descomenta si quieres probar interactivo:
+// println("Type something:");
+// v str line = input();
+// println("You typed: " + line);
+
+// =============================
+// 6) Import real
+// =============================
+import foo.bar;
+println("After import, calling fromBar():");
+println(fromBar());
+
+// Si implementaste alias:
+// import foo.bar as bar;  // (por ahora tu alias es MVP/no-op)
+println("DONE2");

@@ -1,0 +1,21 @@
+v str name = "Eduardo";
+v int retries = 3;
+v dbl ratio = 0.25;
+v bool enabled = true;
+
+v str? token;
+println("token=" + token);
+token = "abc";
+println("token=" + token);
+
+v int x;
+x = 10;
+println("x=" + x);
+
+v -lt int maxRetries = 5;
+println("max=" + maxRetries);
+
+v list[int] nums = [1, 2, 3];
+v map[str,int] ports = {"http": 80, "https": 443};
+println(nums);
+println(ports);
